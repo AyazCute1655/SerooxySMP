@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0812">
+  <meta name="description" content="SerooxySMP yetkili kadrosuna başvur.">
+  <title>Yetkili Başvurusu — SerooxySMP</title>
+  <link rel="icon" href="assets/logo/serooxy-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js" defer></script>
+  <script src="config.js" defer></script>
+  <script src="application.js" defer></script>
+</head>
+<body class="inner-page">
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="SerooxySMP ana sayfa">
+      <img src="assets/logo/serooxy-mark.svg" alt="" width="42" height="42">
+      <span>SEROOXY<span class="brand-accent">SMP</span></span>
+    </a>
+    <nav class="site-nav compact-nav" aria-label="Ana menü">
+      <a href="index.html">Ana Sayfa</a>
+      <a href="basvuru.html" aria-current="page">Yetkili Başvurusu</a>
+      <a class="nav-join" href="index.html#baglan">Sunucuya katıl <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+
+  <main class="application-main">
+    <section class="application-hero">
+      <div>
+        <span class="section-kicker">TOPLULUK <i>/</i> EKİBİNE KATIL</span>
+        <h1>Yetkili <span>başvurusu.</span></h1>
+        <p>Dürüst, detaylı ve kendine özgü bir başvuru seni öne çıkarır.</p>
+      </div>
+      <div class="application-step" aria-label="Başvuru adımı"><span>01</span><i></i><strong>Başvuru formu</strong></div>
+    </section>
+
+    <section class="application-section">
+      <form class="application-form" id="application-form">
+        <div class="form-grid">
+          <label><span>Minecraft kullanıcı adı</span><input name="minecraft_username" required maxlength="32" autocomplete="nickname" placeholder="Örn. Serooxy"></label>
+          <label><span>Discord kullanıcı adı</span><input name="discord_username" required maxlength="64" autocomplete="off" placeholder="Örn. serooxy"></label>
+          <label><span>Yaş</span><input name="age" type="number" required min="13" max="99" placeholder="18"></label>
+          <label><span>Daha önce yetkililik yaptın mı?</span><select name="previous_staff" required><option value="" disabled selected>Seçiniz</option><option>Hayır</option><option>Evet, kısa süre</option><option>Evet, uzun süre</option></select></label>
+          <label><span>Günlük çevrimiçi saat</span><input name="daily_hours" type="number" required min="0" max="24" step="0.5" placeholder="4"></label>
+          <label><span>Başvurulan rütbe</span><select name="rank" required><option value="" disabled selected>Seçiniz</option><option>Moderatör</option><option>Etkinlik Sorumlusu</option><option>Destek Uzmanı</option><option>Admin</option></select></label>
+        </div>
+        <div class="form-wide">
+          <label><span>Neden yetkili olmak istiyorsun?</span><textarea name="motivation" required maxlength="1200" rows="5" placeholder="Motivasyonunu açıkça anlat..."></textarea></label>
+          <label><span>Kendini tanıt</span><textarea name="introduction" required maxlength="1200" rows="5" placeholder="Deneyimlerini, ilgi alanlarını ve güçlü yönlerini paylaş..."></textarea></label>
+          <label><span>Yetkili olursan neler yaparsın?</span><textarea name="contribution" required maxlength="1200" rows="5" placeholder="Topluluğa ve sunucuya nasıl katkı sağlayacağını anlat..."></textarea></label>
+        </div>
+        <div class="form-consent"><span aria-hidden="true">✦</span><p>Gönderdiğin bilgiler yalnızca başvuru inceleme süreci için kullanılacaktır.</p></div>
+        <button class="button button-primary application-submit" type="submit"><span>Başvuruyu gönder</span><span aria-hidden="true">↗</span></button>
+        <p class="form-status" id="application-status" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+  </main>
+</body>
+</html>

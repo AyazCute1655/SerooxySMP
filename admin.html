@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0812">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Yetkili Başvuru Paneli — SerooxySMP</title>
+  <link rel="icon" href="assets/logo/serooxy-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js" defer></script>
+  <script src="config.js" defer></script>
+  <script src="admin.js" defer></script>
+</head>
+<body class="admin-body">
+  <aside class="admin-sidebar">
+    <a class="brand admin-brand" href="index.html"><img src="assets/logo/serooxy-mark.svg" alt="" width="38" height="38"><span>SEROOXY<span class="brand-accent">SMP</span></span></a>
+    <nav class="admin-nav" aria-label="Yönetim menüsü">
+      <a class="active" href="admin.html"><span aria-hidden="true">▦</span>Başvurular</a>
+      <a href="index.html"><span aria-hidden="true">↗</span>Siteye dön</a>
+    </nav>
+    <button class="admin-signout" id="signout-button" type="button" hidden>Oturumu kapat</button>
+  </aside>
+
+  <main class="admin-main">
+    <section class="admin-login" id="admin-login">
+      <div class="admin-login-card">
+        <span class="section-kicker">YETKİLİ ERİŞİMİ</span>
+        <h1>Yönetim paneli</h1>
+        <p>Bu panel yalnızca yetkili hesaplar içindir.</p>
+        <form id="login-form">
+          <label><span>E-posta</span><input type="email" name="email" required autocomplete="username"></label>
+          <label><span>Şifre</span><input type="password" name="password" required autocomplete="current-password"></label>
+          <button class="button button-primary" type="submit">Güvenli giriş</button>
+          <p id="login-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+
+    <section class="admin-dashboard" id="admin-dashboard" hidden>
+      <header class="admin-header">
+        <div><span class="section-kicker">YÖNETİM PANELİ</span><h1>Başvurular</h1></div>
+        <span class="admin-session" id="admin-session"></span>
+      </header>
+
+      <div class="stats-grid">
+        <article><span>Toplam başvuru</span><strong id="stat-total">0</strong></article>
+        <article><span>Bekleyen</span><strong id="stat-pending">0</strong></article>
+        <article><span>Kabul edilen</span><strong id="stat-approved">0</strong></article>
+        <article><span>Reddedilen</span><strong id="stat-rejected">0</strong></article>
+      </div>
+
+      <div class="admin-toolbar">
+        <label class="admin-search"><span>Ara</span><input id="application-search" type="search" placeholder="Minecraft kullanıcı adı"></label>
+        <label><span>Rütbe</span><select id="rank-filter"><option value="">Tümü</option><option>Moderatör</option><option>Etkinlik Sorumlusu</option><option>Destek Uzmanı</option><option>Admin</option></select></label>
+        <label><span>Sıralama</span><select id="date-sort"><option value="desc">En yeni</option><option value="asc">En eski</option></select></label>
+      </div>
+
+      <div class="application-table-wrap">
+        <table class="application-table">
+          <thead><tr><th>No</th><th>Minecraft</th><th>Discord</th><th>Rütbe</th><th>Tarih</th><th>Durum</th><th></th></tr></thead>
+          <tbody id="applications-body"></tbody>
+        </table>
+        <div class="table-empty" id="table-empty" hidden>Gösterilecek başvuru bulunamadı.</div>
+      </div>
+    </section>
+  </main>
+
+  <dialog class="application-dialog" id="application-dialog">
+    <div class="dialog-head"><div><span class="section-kicker" id="dialog-number">BAŞVURU</span><h2 id="dialog-name"></h2></div><button type="button" id="dialog-close" aria-label="Detayı kapat">×</button></div>
+    <div class="dialog-meta" id="dialog-meta"></div>
+    <div class="dialog-details" id="dialog-details"></div>
+    <label class="admin-note"><span>Yetkili notu</span><textarea id="admin-note" rows="4" maxlength="2000" placeholder="Bu başvuruya özel not ekle..."></textarea></label>
+    <div class="dialog-actions">
+      <button class="button status-action approved" type="button" data-status="Kabul Edildi">Kabul et</button>
+      <button class="button status-action rejected" type="button" data-status="Reddedildi">Reddet</button>
+      <button class="button status-action" type="button" data-status="İnceleniyor">İncelemede</button>
+      <button class="button dialog-delete" type="button" id="delete-application">Sil</button>
+    </div>
+  </dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
