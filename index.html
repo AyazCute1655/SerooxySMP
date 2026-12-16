@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0812">
+  <meta name="description" content="SerooxySMP, Minecraft Java 1.21.11 için Türkçe Survival SMP sunucusu. Macerana katıl, dünyanı keşfet ve kendi hikâyeni yaz.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="SerooxySMP — Maceran Burada Başlıyor">
+  <meta property="og:description" content="Minecraft Java 1.21.11 Survival SMP macerana katıl.">
+  <meta property="og:image" content="assets/images/serooxy-world.svg">
+  <title>SerooxySMP — Maceran Burada Başlıyor!</title>
+  <link rel="icon" href="assets/logo/serooxy-mark.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://api.mcsrvstat.us" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="page-loader" id="page-loader" aria-label="Sayfa yükleniyor">
+    <img src="assets/logo/serooxy-mark.svg" alt="" width="58" height="58">
+    <span class="loader-wordmark">SEROOXY<span>SMP</span></span>
+    <span class="loader-track"><i></i></span>
+  </div>
+
+  <header class="site-header">
+    <a class="brand" href="#ana-sayfa" aria-label="SerooxySMP ana sayfa">
+      <img src="assets/logo/serooxy-mark.svg" alt="" width="42" height="42">
+      <span>SEROOXY<span class="brand-accent">SMP</span></span>
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menüyü aç">
+      <span></span><span></span>
+    </button>
+    <nav class="site-nav" id="site-nav" aria-label="Ana menü">
+      <a href="#ana-sayfa">Ana Sayfa</a>
+      <a href="#hakkimizda">Hakkımızda</a>
+      <a href="#ozellikler">Özellikler</a>
+      <a href="#kurallar">Kurallar</a>
+      <a href="#yetkililer">Yetkililer</a>
+      <a href="#sss">SSS</a>
+      <a href="#iletisim">İletişim</a>
+      <a class="nav-join" href="#baglan">Sunucuya katıl <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="ana-sayfa">
+      <div class="hero-backdrop" aria-hidden="true"></div>
+      <div class="hero-grain" aria-hidden="true"></div>
+      <div class="hero-content">
+        <div class="eyebrow"><span class="eyebrow-dot"></span> JAVA SURVIVAL SMP <span class="eyebrow-divider">/</span> 1.21.11</div>
+        <h1>SEROOXY<span>SMP</span></h1>
+        <p class="hero-tagline">Maceran burada <span>başlıyor.</span></p>
+        <p class="hero-description">Yeni bir dünya, yeni dostluklar ve anlatılmayı bekleyen bir sürü hikâye. Yerini ayır, maceraya katıl.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#baglan"><span class="button-icon" aria-hidden="true">✦</span> Sunucuya katıl <span aria-hidden="true">↗</span></a>
+          <button class="button button-ghost copy-ip" type="button" data-copy-ip><span aria-hidden="true">▣</span> IP'yi kopyala</button>
+        </div>
+        <div class="hero-footnote"><span class="pixel-cube" aria-hidden="true"></span> Minecraft Java Edition <span class="footnote-divider">·</span> Survival SMP</div>
+      </div>
+      <div class="hero-side-note" aria-hidden="true"><span>KEŞFET</span><i></i><span>İNŞA ET</span><i></i><span>YAŞA</span></div>
+      <a class="scroll-cue" href="#baglan" aria-label="Sunucu bilgilerine kaydır"><span></span> AŞAĞI KAYDIR</a>
+      <div class="hero-coordinate" aria-hidden="true">SEROOXY WORLD <span>—</span> 01</div>
+    </section>
+
+    <section class="server-strip" id="baglan" aria-label="Sunucu bilgileri">
+      <div class="server-strip-inner">
+        <div class="server-live">
+          <span class="live-indicator" id="status-indicator" data-state="loading"></span>
+          <div><span class="strip-label">SUNUCU DURUMU</span><strong id="server-status" aria-live="polite">Kontrol ediliyor</strong></div>
+        </div>
+        <div class="strip-stat"><span class="strip-label">OYUNCULAR</span><strong id="player-count" aria-live="polite">— <span>/ —</span></strong></div>
+        <div class="strip-stat"><span class="strip-label">SÜRÜM</span><strong>1.21.11</strong></div>
+        <div class="strip-stat"><span class="strip-label">PLATFORM</span><strong>JAVA EDITION</strong></div>
+        <div class="strip-connect">
+          <span class="strip-label">SUNUCU ADRESİ</span>
+          <button class="ip-button" type="button" data-copy-ip aria-label="Sunucu IP adresini kopyala">
+            <span>serooxysmp.aternos.me</span><span class="copy-symbol" aria-hidden="true">▢</span>
+          </button>
+        </div>
+      </div>
+      <p class="status-note" id="status-note" aria-live="polite"></p>
+    </section>
+
+    <section class="section about-section" id="hakkimizda">
+      <div class="section-heading">
+        <span class="section-kicker">01 <i>/</i> BU DÜNYA SENİN</span>
+        <h2>Birlikte yazılan<br><span>bir macera.</span></h2>
+      </div>
+      <div class="about-copy">
+        <p class="lead-copy">SerooxySMP, Minecraft'ın en güzel tarafını hatırlatmak için burada: <strong>keşfetmek, üretmek ve birlikte yaşamak.</strong></p>
+        <p>Sıfırdan kendi üssünü kur, çevrendeki dünyayı keşfet ve topluluğun bir parçası ol. Küçük bir başlangıcın kocaman bir hikâyeye dönüşebilir.</p>
+        <a class="text-link" href="#ozellikler">Dünyayı keşfet <span aria-hidden="true">⟶</span></a>
+      </div>
+      <div class="about-stamp" aria-label="Survival modu"><span>SURVIVAL</span><b>✳</b><span>YOUR STORY</span></div>
+    </section>
+
+    <section class="section features-section" id="ozellikler">
+      <div class="section-heading centered">
+        <span class="section-kicker">02 <i>/</i> OYUN DENEYİMİ</span>
+        <h2>Her gün yeni bir <span>şey.</span></h2>
+        <p>Hayatta kalmanın ötesinde, kendi düzenini kurabileceğin bir dünya.</p>
+      </div>
+      <div class="feature-grid">
+        <article class="feature-card"><span class="feature-number">01</span><div class="feature-icon" aria-hidden="true">⛏</div><h3>Survival</h3><p>Kaynak topla, barınağını kur ve dünyada kendi izini bırak.</p><span class="card-corner" aria-hidden="true">↗</span></article>
+        <article class="feature-card"><span class="feature-number">02</span><div class="feature-icon" aria-hidden="true">◈</div><h3>Ekonomi</h3><p>Emeğinin karşılığını al, biriktir ve hedeflerine adım adım ulaş.</p><span class="card-corner" aria-hidden="true">↗</span></article>
+        <article class="feature-card"><span class="feature-number">03</span><div class="feature-icon" aria-hidden="true">⇄</div><h3>Oyuncu ticareti</h3><p>Diğer oyuncularla güvenli alışveriş yap, ihtiyaçlarını paylaş.</p><span class="card-corner" aria-hidden="true">↗</span></article>
+        <article class="feature-card"><span class="feature-number">04</span><div class="feature-icon" aria-hidden="true">⬡</div><h3>Rütbe sistemi</h3><p>Topluluğun içinde ilerle, emeğini ve katkını görünür kıl.</p><span class="card-corner" aria-hidden="true">↗</span></article>
+        <article class="feature-card"><span class="feature-number">05</span><div class="feature-icon" aria-hidden="true">✧</div><h3>Etkinlikler</h3><p>Toplulukla bir araya gel, sürprizlere ve yeni mücadelelere katıl.</p><span class="card-corner" aria-hidden="true">↗</span></article>
+        <article class="feature-card feature-card-highlight"><span class="feature-number">06</span><div class="feature-icon" aria-hidden="true">⌘</div><h3>Özel sistemler</h3><p>Survival deneyimini zenginleştiren, topluluğa özel dokunuşlar.</p><span class="card-corner" aria-hidden="true">↗</span></article>
+      </div>
+    </section>
+
+    <section class="join-banner">
+      <div class="join-pattern" aria-hidden="true"></div>
+      <div><span class="section-kicker">DÜNYA SENİ BEKLİYOR</span><h2>İlk adımını <span>at.</span></h2></div>
+      <div class="join-banner-actions"><button class="button button-light copy-ip" type="button" data-copy-ip>IP'yi kopyala <span aria-hidden="true">▣</span></button><span>Java Edition · 1.21.11</span></div>
+    </section>
+
+    <section class="section rules-section" id="kurallar">
+      <div class="section-heading">
+        <span class="section-kicker">03 <i>/</i> TOPLULUK REHBERİ</span>
+        <h2>İyi oyun,<br><span>iyi topluluk.</span></h2>
+      </div>
+      <div class="rules-list">
+        <details class="rule-item" open><summary><span class="rule-index">01</span><span>Genel kurallar</span><span class="rule-toggle" aria-hidden="true">+</span></summary><div class="rule-content"><p>Herkese saygılı davran. Hile, bug istismarı ve sunucuya zarar verecek davranışlara izin verilmez. Başkalarının emeğine ve alanına özen göster.</p></div></details>
+        <details class="rule-item"><summary><span class="rule-index">02</span><span>Oyun kuralları</span><span class="rule-toggle" aria-hidden="true">+</span></summary><div class="rule-content"><p>İzinsiz eşya alma, yapı bozma ve oyuncuları rahatsız etme. Şüpheli bir durumla karşılaşırsan kanıtları koruyup yetkililere bildir.</p></div></details>
+        <details class="rule-item"><summary><span class="rule-index">03</span><span>Sohbet kuralları</span><span class="rule-toggle" aria-hidden="true">+</span></summary><div class="rule-content"><p>Hakaret, nefret söylemi, spam ve reklam yasaktır. Sohbeti herkes için güvenli ve keyifli tut.</p></div></details>
+        <details class="rule-item"><summary><span class="rule-index">04</span><span>Ceza sistemi</span><span class="rule-toggle" aria-hidden="true">+</span></summary><div class="rule-content"><p>İhlalin niteliğine ve tekrarına göre uyarı, susturma veya sunucudan uzaklaştırma uygulanabilir. Karara itiraz için yetkililerle iletişime geç.</p></div></details>
+      </div>
+    </section>
+
+    <section class="team-section" id="yetkililer">
+      <div class="section team-inner">
+        <div class="section-heading">
+          <span class="section-kicker">04 <i>/</i> TOPLULUĞUN ARKASINDA</span>
+          <h2>İyi insanlar,<br><span>güzel dünya.</span></h2>
+        </div>
+        <div class="team-content" id="team-content"></div>
+      </div>
+    </section>
+
+    <section class="section faq-section" id="sss">
+      <div class="section-heading centered">
+        <span class="section-kicker">05 <i>/</i> MERAK EDİLENLER</span>
+        <h2>Aklındaki <span>sorular.</span></h2>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item"><summary>Sunucuya nasıl katılabilirim?<span aria-hidden="true">+</span></summary><p>Minecraft Java Edition'ı aç, Çok Oyunculu menüsünden sunucu ekle ve adres olarak <strong>serooxysmp.aternos.me</strong> yaz.</p></details>
+        <details class="faq-item"><summary>Hangi sürümü kullanmalıyım?<span aria-hidden="true">+</span></summary><p>Sunucu Java Edition 1.21.11 sürümü için hazırlanmıştır. Sorun yaşarsan sunucu durumunu ve oyun sürümünü kontrol et.</p></details>
+        <details class="faq-item"><summary>Sunucu şu anda açık mı?<span aria-hidden="true">+</span></summary><p>Durum göstergesi sunucu bilgisini canlı olarak kontrol eder. Aternos sunucuları kapalı olabilir; çevrimdışı görünüyorsa daha sonra tekrar dene.</p></details>
+        <details class="faq-item"><summary>Sunucuda sorun bildirimi nereye yapılır?<span aria-hidden="true">+</span></summary><p>Yetkililerle topluluk kanalımız üzerinden iletişim kurabilir veya oyun içinden destek isteyebilirsin.</p></details>
+      </div>
+    </section>
+
+    <section class="contact-section" id="iletisim">
+      <div class="contact-orb" aria-hidden="true"></div>
+      <span class="section-kicker">BİR SONRAKİ HİKÂYE SENİN</span>
+      <h2>Yerin hazır.<br><span>Sen de gel.</span></h2>
+      <button class="button button-primary copy-ip" type="button" data-copy-ip>Sunucu IP'sini kopyala <span aria-hidden="true">↗</span></button>
+      <p>serooxysmp.aternos.me</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a class="brand footer-brand" href="#ana-sayfa"><img src="assets/logo/serooxy-mark.svg" alt="" width="34" height="34"><span>SEROOXY<span class="brand-accent">SMP</span></span></a>
+    <span class="footer-copy">© <span id="current-year"></span> SerooxySMP <i>·</i> Topluluk tarafından sevgiyle.</span>
+    <a class="footer-top" href="#ana-sayfa">YUKARI DÖN <span aria-hidden="true">↑</span></a>
+    <p class="minecraft-disclaimer">Bu site Mojang Studios veya Microsoft ile bağlantılı değildir.</p>
+  </footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
