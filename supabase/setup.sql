@@ -1,17 +1,17 @@
 create extension if not exists pgcrypto;
 
-create table if not public.staff_applications (
+create table if not exists public.staff_applications (
   id uuid primary key default gen_random_uuid(),
   application_number bigint generated always as identity,
-  minecraft_username text not null,
-  discord_username text not null,
+  minecraft_username text not null check (char_length(btrim(minecraft_username)) between 2 and 32),
+  discord_username text not null check (char_length(btrim(discord_username)) between 2 and 64),
   age integer not null check (age >= 13 and age <= 99),
-  previous_staff text not null,
+  previous_staff text not null check (previous_staff in ('Hayır', 'Evet, kısa süre', 'Evet, uzun süre')),
   daily_hours numeric not null check (daily_hours >= 0 and daily_hours <= 24),
-  rank text not null,
-  motivation text not null,
-  introduction text not null,
-  contribution text not null,
+  rank text not null check (rank in ('Moderatör', 'Etkinlik Sorumlusu', 'Destek Uzmanı', 'Admin')),
+  motivation text not null check (char_length(btrim(motivation)) between 20 and 1200),
+  introduction text not null check (char_length(btrim(introduction)) between 20 and 1200),
+  contribution text not null check (char_length(btrim(contribution)) between 20 and 1200),
   status text not null default 'Beklemede' check (status in ('Beklemede','İnceleniyor','Kabul Edildi','Reddedildi')),
   admin_note text not null default '',
   created_at timestamptz not null default now(),
@@ -26,6 +26,11 @@ create table if not exists public.staff_admins (
 alter table public.staff_admins enable row level security;
 
 alter table public.staff_applications enable row level security;
+
+grant usage on schema public to anon, authenticated;
+grant insert on table public.staff_applications to anon, authenticated;
+grant select, update, delete on table public.staff_applications to authenticated;
+grant select on table public.staff_admins to authenticated;
 
 create or replace function public.is_staff_admin()
 returns boolean
@@ -46,7 +51,15 @@ create policy "applications_insert_public"
 on public.staff_applications
 for insert
 to anon, authenticated
-with check (true);
+with check (
+  char_length(btrim(minecraft_username)) between 2 and 32
+  and char_length(btrim(discord_username)) between 2 and 64
+  and age between 13 and 99
+  and daily_hours between 0 and 24
+  and char_length(btrim(motivation)) between 20 and 1200
+  and char_length(btrim(introduction)) between 20 and 1200
+  and char_length(btrim(contribution)) between 20 and 1200
+);
 
 drop policy if exists "applications_select_admin" on public.staff_applications;
 create policy "applications_select_admin"

@@ -22,8 +22,14 @@ function supabaseConfig() {
 
 function createClient() {
   const { supabaseUrl, supabaseAnonKey } = supabaseConfig();
-  if (!supabaseUrl || !supabaseAnonKey || !window.supabase) return null;
-  return window.supabase.createClient(supabaseUrl, supabaseAnonKey);
+  if (!supabaseUrl || !supabaseAnonKey) return null;
+  if (!window.supabase) return null;
+  try {
+    return window.supabase.createClient(supabaseUrl, supabaseAnonKey);
+  } catch (error) {
+    console.error(error);
+    return null;
+  }
 }
 
 const client = createClient();
@@ -68,13 +74,23 @@ async function verifyAdmin() {
     await client.auth.signOut();
     return false;
   }
+
+  async function subscribeToApplications() {
+    if (!client) return;
+    client
+      .channel("staff-applications-live")
+      .on("postgres_changes", { event: "*", schema: "public", table: "staff_applications" }, () => {
+        loadApplications();
+      })
+      .subscribe();
+  }
   document.querySelector("#admin-session").textContent = session.user.email || "Yetkili";
   return true;
 }
 
 async function loadApplications() {
   if (!client) {
-    loginStatus.textContent = "Panel yapılandırılmadı. Supabase ayarlarını tamamlayın.";
+    loginStatus.textContent = "Supabase yapılandırması eksik veya Supabase istemci kütüphanesi yüklenemedi.";
     return;
   }
   const { data, error } = await client
@@ -82,7 +98,7 @@ async function loadApplications() {
     .select("*")
     .order("created_at", { ascending: false });
   if (error) {
-    showToast("Başvurular yüklenemedi.");
+    showToast(`Başvurular yüklenemedi: ${error.message || error.code || "Bilinmeyen hata"}`);
     console.error(error);
     return;
   }
@@ -203,6 +219,7 @@ loginForm?.addEventListener("submit", async (event) => {
   signoutButton.hidden = false;
   loginForm.reset();
   await loadApplications();
+  await subscribeToApplications();
 });
 
 signoutButton?.addEventListener("click", async () => {
@@ -235,5 +252,6 @@ document.querySelectorAll("[data-status]").forEach((button) => {
     dashboard.hidden = false;
     signoutButton.hidden = false;
     await loadApplications();
+    await subscribeToApplications();
   }
 })();

@@ -9,8 +9,16 @@ function getSupabaseConfig() {
 
 function createApplicationClient() {
   const { supabaseUrl, supabaseAnonKey } = getSupabaseConfig();
-  if (!supabaseUrl || !supabaseAnonKey || !window.supabase) return null;
-  return window.supabase.createClient(supabaseUrl, supabaseAnonKey);
+  if (!supabaseUrl || !supabaseAnonKey) return { error: "Supabase Project URL veya anon public key yapılandırılmamış." };
+  if (!window.supabase) return { error: "Supabase istemci kütüphanesi yüklenemedi. İnternet bağlantısını veya CDN erişimini kontrol edin." };
+  try {
+    if (!/^https:\/\/.+\.supabase\.co\/?$/.test(supabaseUrl)) {
+      return { error: "Supabase Project URL biçimi geçersiz." };
+    }
+    return { client: window.supabase.createClient(supabaseUrl, supabaseAnonKey) };
+  } catch (error) {
+    return { error: `Supabase istemcisi oluşturulamadı: ${error.message || error}` };
+  }
 }
 
 function setApplicationStatus(message, kind = "") {
@@ -19,14 +27,49 @@ function setApplicationStatus(message, kind = "") {
   APPLICATION_STATUS.dataset.kind = kind;
 }
 
+function formatSupabaseError(error) {
+  if (!error) return "Bilinmeyen bir hata oluştu.";
+  const details = [error.message, error.details, error.hint].filter(Boolean).join(" — ");
+  return `Başvuru gönderilemedi: ${details || error.code || "Bilinmeyen hata"}`;
+}
+
+function validatePayload(payload) {
+  const textFields = [
+    ["minecraft_username", "Minecraft kullanıcı adı", 2, 32],
+    ["discord_username", "Discord kullanıcı adı", 2, 64],
+    ["motivation", "Neden yetkili olmak istiyorsun?", 20, 1200],
+    ["introduction", "Kendini tanıt", 20, 1200],
+    ["contribution", "Yetkili olursan neler yaparsın?", 20, 1200]
+  ];
+  for (const [key, label, minimum, maximum] of textFields) {
+    const length = payload[key]?.length || 0;
+    if (length < minimum) return `${label} alanı en az ${minimum} karakter olmalı.`;
+    if (length > maximum) return `${label} alanı en fazla ${maximum} karakter olabilir.`;
+  }
+  if (!Number.isInteger(payload.age) || payload.age < 13 || payload.age > 99) {
+    return "Yaş 13 ile 99 arasında bir tam sayı olmalıdır.";
+  }
+  if (!Number.isFinite(payload.daily_hours) || payload.daily_hours < 0 || payload.daily_hours > 24) {
+    return "Günlük çevrimiçi saat 0 ile 24 arasında olmalıdır.";
+  }
+  if (!["Hayır", "Evet, kısa süre", "Evet, uzun süre"].includes(payload.previous_staff)) {
+    return "Geçmiş yetkililik bilgisi geçerli değil.";
+  }
+  if (!["Moderatör", "Etkinlik Sorumlusu", "Destek Uzmanı", "Admin"].includes(payload.rank)) {
+    return "Başvurulan rütbe geçerli değil.";
+  }
+  return "";
+}
+
 APPLICATION_FORM?.addEventListener("submit", async (event) => {
   event.preventDefault();
   const submitButton = APPLICATION_FORM.querySelector('button[type="submit"]');
-  const client = createApplicationClient();
-  if (!client) {
-    setApplicationStatus("Başvuru sistemi henüz yapılandırılmadı. Lütfen site yöneticisiyle iletişim kur.", "error");
+  const connection = createApplicationClient();
+  if (connection.error) {
+    setApplicationStatus(connection.error, "error");
     return;
   }
+  const client = connection.client;
 
   const form = new FormData(APPLICATION_FORM);
   const payload = {
@@ -41,17 +84,35 @@ APPLICATION_FORM?.addEventListener("submit", async (event) => {
     contribution: String(form.get("contribution")).trim()
   };
 
+  const validationError = validatePayload(payload);
+  if (validationError) {
+    setApplicationStatus(validationError, "error");
+    return;
+  }
+
   submitButton.disabled = true;
-  submitButton.querySelector("span").textContent = "Gönderiliyor...";
+  submitButton.setAttribute("aria-busy", "true");
+  const submitLabel = submitButton.querySelector("span");
+  if (submitLabel) submitLabel.textContent = "Gönderiliyor...";
   setApplicationStatus("Başvurun gönderiliyor.", "loading");
 
-  const { error } = await client.from("staff_applications").insert(payload);
+  let result;
+  try {
+    result = await client
+      .from("staff_applications")
+      .insert(payload)
+      .select("id")
+      .single();
+  } catch (error) {
+    result = { error };
+  }
   submitButton.disabled = false;
-  submitButton.querySelector("span").textContent = "Başvuruyu gönder";
+  submitButton.removeAttribute("aria-busy");
+  if (submitLabel) submitLabel.textContent = "Başvuruyu gönder";
 
-  if (error) {
-    console.error(error);
-    setApplicationStatus("Başvurun gönderilemedi. Lütfen daha sonra tekrar dene.", "error");
+  if (result.error) {
+    console.error("SerooxySMP başvuru hatası:", result.error);
+    setApplicationStatus(formatSupabaseError(result.error), "error");
     return;
   }
 
