@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://ayazcute1655.github.io/SerooxySMP/sitemap.xml
