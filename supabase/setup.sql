@@ -123,3 +123,21 @@ drop trigger if exists staff_applications_touch_updated_at on public.staff_appli
 create trigger staff_applications_touch_updated_at
 before update on public.staff_applications
 for each row execute function public.touch_application_updated_at();
+
+do $$
+begin
+  if exists (
+    select 1
+    from pg_catalog.pg_publication
+    where pubname = 'supabase_realtime'
+  ) and not exists (
+    select 1
+    from pg_catalog.pg_publication_tables
+    where pubname = 'supabase_realtime'
+      and schemaname = 'public'
+      and tablename = 'staff_applications'
+  ) then
+    alter publication supabase_realtime add table public.staff_applications;
+  end if;
+end;
+$$;
