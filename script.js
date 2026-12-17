@@ -3,8 +3,14 @@
 const SERVER_HOST = "serooxysmp.aternos.me";
 const SERVER_API = `https://api.mcsrvstat.us/3/${SERVER_HOST}`;
 
-// Yetkilileri eklemek için her nesneye Minecraft kullanıcı adı, rütbe ve görev girin.
-const TEAM_MEMBERS = [];
+// Yeni yetkili isimleri açıklandıkça boş kullanıcı adlarını güncelleyin.
+const TEAM_MEMBERS = [
+  { rank: "Kurucu", username: "" },
+  { rank: "Başadmin", username: "" },
+  { rank: "Admin", username: "" },
+  { rank: "AAC", username: "AyazCute" }
+];
+const SITE_CREATOR = "AyazCute";
 
 const loader = document.querySelector("#page-loader");
 const toast = document.querySelector("#toast");
@@ -86,37 +92,55 @@ async function refreshServerStatus() {
 function renderTeam() {
   const container = document.querySelector("#team-content");
   if (!container) return;
-  if (TEAM_MEMBERS.length === 0) {
-    container.innerHTML = `
-      <div class="team-empty">
-        <span class="team-empty-icon" aria-hidden="true">✳</span>
-        <p><strong>Kadro yakında açıklanacak.</strong>Yetkili isimleri ve görevleri duyurulduğunda burada buluşacak.</p>
-      </div>`;
-    return;
-  }
 
   const grid = document.createElement("div");
   grid.className = "team-grid";
-  TEAM_MEMBERS.forEach(({ username, rank, role }) => {
+  TEAM_MEMBERS.forEach(({ username, rank }) => {
     const card = document.createElement("article");
     card.className = "team-card";
-    const skin = document.createElement("img");
-    skin.src = `https://mc-heads.net/avatar/${encodeURIComponent(username)}/48`;
-    skin.alt = `${username} Minecraft karakter görünümü`;
-    skin.width = 48;
-    skin.height = 48;
+    card.classList.toggle("team-card-unassigned", !username);
+    if (username) {
+      const skin = document.createElement("img");
+      skin.src = `https://mc-heads.net/avatar/${encodeURIComponent(username)}/48`;
+      skin.alt = `${username} Minecraft karakter görünümü`;
+      skin.width = 48;
+      skin.height = 48;
+      card.append(skin);
+    } else {
+      const placeholder = document.createElement("span");
+      placeholder.className = "team-avatar-placeholder";
+      placeholder.setAttribute("aria-hidden", "true");
+      placeholder.textContent = "✦";
+      card.append(placeholder);
+    }
+
     const info = document.createElement("div");
-    const name = document.createElement("h3");
-    name.textContent = username;
     const rankLabel = document.createElement("p");
     rankLabel.className = "team-role";
     rankLabel.textContent = rank;
-    const duty = document.createElement("p");
-    duty.textContent = role;
-    info.append(name, rankLabel, duty);
-    card.append(skin, info);
+    const name = document.createElement("h3");
+    name.textContent = username || "İsim daha sonra açıklanacak";
+    info.append(rankLabel, name);
+    card.append(info);
     grid.append(card);
   });
+
+  const creatorCard = document.createElement("article");
+  creatorCard.className = "team-card team-creator-card";
+  const creatorMark = document.createElement("span");
+  creatorMark.className = "team-avatar-placeholder";
+  creatorMark.setAttribute("aria-hidden", "true");
+  creatorMark.textContent = "✧";
+  const creatorInfo = document.createElement("div");
+  const creatorRole = document.createElement("p");
+  creatorRole.className = "team-role";
+  creatorRole.textContent = "YAPIMCI";
+  const creatorName = document.createElement("h3");
+  creatorName.textContent = SITE_CREATOR;
+  creatorInfo.append(creatorRole, creatorName);
+  creatorCard.append(creatorMark, creatorInfo);
+  grid.append(creatorCard);
+
   container.replaceChildren(grid);
 }
 

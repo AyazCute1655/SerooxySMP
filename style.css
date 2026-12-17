@@ -162,6 +162,9 @@ button { color: inherit; }
 .team-card h3 { margin: 0 0 4px; font-size: 12px; }
 .team-card p { margin: 0; color: #aa9bb8; font-size: 10px; line-height: 1.6; }
 .team-card .team-role { color: #c8a6f5; font-family: var(--mono); font-size: 8px; text-transform: uppercase; }
+.team-card-unassigned h3 { color: #988ba4; font-size: 10px; font-weight: 500; }
+.team-avatar-placeholder { display: flex; width: 48px; height: 48px; flex: 0 0 48px; align-items: center; justify-content: center; border: 1px solid rgba(187,143,249,.25); background: #21172d; color: #c5a1ff; font-size: 18px; }
+.team-creator-card { border-color: rgba(187,143,249,.28); background: linear-gradient(145deg, rgba(47,30,66,.68), rgba(11,8,18,.48)); }
 
 .faq-section { padding-top: 120px; padding-bottom: 130px; }
 .faq-list { max-width: 770px; margin: 48px auto 0; border-top: 1px solid var(--line); }
