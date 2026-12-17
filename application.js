@@ -100,9 +100,7 @@ APPLICATION_FORM?.addEventListener("submit", async (event) => {
   try {
     result = await client
       .from("staff_applications")
-      .insert(payload)
-      .select("id")
-      .single();
+      .insert(payload);
   } catch (error) {
     result = { error };
   }

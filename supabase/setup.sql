@@ -28,8 +28,20 @@ alter table public.staff_admins enable row level security;
 alter table public.staff_applications enable row level security;
 
 grant usage on schema public to anon, authenticated;
-grant insert on table public.staff_applications to anon, authenticated;
+revoke all on table public.staff_applications from public, anon, authenticated;
+grant insert (
+  minecraft_username,
+  discord_username,
+  age,
+  previous_staff,
+  daily_hours,
+  rank,
+  motivation,
+  introduction,
+  contribution
+) on table public.staff_applications to anon, authenticated;
 grant select, update, delete on table public.staff_applications to authenticated;
+revoke all on table public.staff_admins from public, anon, authenticated;
 grant select on table public.staff_admins to authenticated;
 
 create or replace function public.is_staff_admin()
@@ -37,14 +49,17 @@ returns boolean
 language sql
 stable
 security definer
-set search_path = public
+set search_path = pg_catalog, public
 as $$
   select exists (
     select 1
-    from public.staff_admins
-    where user_id = auth.uid()
+    from public.staff_admins AS admins
+    where admins.user_id = auth.uid()
   );
 $$;
+
+revoke all on function public.is_staff_admin() from public, anon, authenticated;
+grant execute on function public.is_staff_admin() to authenticated;
 
 drop policy if exists "applications_insert_public" on public.staff_applications;
 create policy "applications_insert_public"
@@ -56,9 +71,13 @@ with check (
   and char_length(btrim(discord_username)) between 2 and 64
   and age between 13 and 99
   and daily_hours between 0 and 24
+  and previous_staff in ('Hayır', 'Evet, kısa süre', 'Evet, uzun süre')
+  and rank in ('Moderatör', 'Etkinlik Sorumlusu', 'Destek Uzmanı', 'Admin')
   and char_length(btrim(motivation)) between 20 and 1200
   and char_length(btrim(introduction)) between 20 and 1200
   and char_length(btrim(contribution)) between 20 and 1200
+  and status = 'Beklemede'
+  and admin_note = ''
 );
 
 drop policy if exists "applications_select_admin" on public.staff_applications;

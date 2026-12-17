@@ -15,6 +15,7 @@ const toast = document.querySelector("#toast");
 let applications = [];
 let selectedApplication = null;
 let toastTimeout;
+let applicationChannel = null;
 
 function supabaseConfig() {
   return window.SEROOXY_CONFIG || {};
@@ -74,18 +75,18 @@ async function verifyAdmin() {
     await client.auth.signOut();
     return false;
   }
-
-  async function subscribeToApplications() {
-    if (!client) return;
-    client
-      .channel("staff-applications-live")
-      .on("postgres_changes", { event: "*", schema: "public", table: "staff_applications" }, () => {
-        loadApplications();
-      })
-      .subscribe();
-  }
   document.querySelector("#admin-session").textContent = session.user.email || "Yetkili";
   return true;
+}
+
+async function subscribeToApplications() {
+  if (!client || applicationChannel) return;
+  applicationChannel = client
+    .channel("staff-applications-live")
+    .on("postgres_changes", { event: "*", schema: "public", table: "staff_applications" }, () => {
+      loadApplications();
+    })
+    .subscribe();
 }
 
 async function loadApplications() {
@@ -223,6 +224,10 @@ loginForm?.addEventListener("submit", async (event) => {
 });
 
 signoutButton?.addEventListener("click", async () => {
+  if (applicationChannel) {
+    await client?.removeChannel(applicationChannel);
+    applicationChannel = null;
+  }
   await client?.auth.signOut();
   dashboard.hidden = true;
   loginSection.hidden = false;
